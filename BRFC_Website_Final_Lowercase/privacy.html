@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Privacy Policy</title>
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BRFC Bot — Privacy Policy</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 <style>
     body {
@@ -15,6 +15,10 @@
         padding: 2rem;
         line-height: 1.6;
         animation: fadeIn 1s ease-in;
+    }
+    main {
+        max-width: 820px;
+        margin: 0 auto;
     }
     header {
         text-align: center;
@@ -30,29 +34,46 @@
         border-bottom: 2px solid #FFD700;
         padding-bottom: 0.5rem;
     }
+    h2 {
+        color: #FFD700;
+        margin-top: 2rem;
+        font-size: 1.25rem;
+    }
+    p, li, td, th {
+        color: #f5f0d0;
+    }
+    .updated {
+        color: #999;
+        font-size: 0.9rem;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0;
+    }
+    th, td {
+        text-align: left;
+        vertical-align: top;
+        padding: 0.6rem 0.75rem;
+        border-bottom: 1px solid #333;
+    }
+    th {
+        color: #FFD700;
+        border-bottom: 2px solid #FFD700;
+    }
     a {
         color: #FFD700;
         text-decoration: underline;
-    }
-    .button {
-        display: inline-block;
-        margin-top: 1.5rem;
-        padding: 0.75rem 1.5rem;
-        background-color: #FFD700;
-        color: #000;
-        font-weight: bold;
-        border-radius: 8px;
-        text-decoration: none;
-        transition: background-color 0.3s ease;
-    }
-    .button:hover {
-        background-color: #e6c200;
     }
     footer {
         margin-top: 3rem;
         text-align: center;
         font-size: 0.9rem;
         color: #999;
+    }
+    @media (max-width: 600px) {
+        body { padding: 1rem; }
+        th, td { padding: 0.5rem 0.4rem; font-size: 0.9rem; }
     }
     @keyframes fadeIn {
         from { opacity: 0; transform: translateY(10px); }
@@ -66,12 +87,70 @@
 
 </head>
 <body>
+<main>
     <header>
         <img src="brfc_logo.png" alt="BRFC Logo">
-        <h1>Privacy Policy</h1>
+        <h1>BRFC Bot — Privacy Policy</h1>
+        <p class="updated">Last updated: 9 October 2026</p>
     </header>
-    <p>BRFC Bot only accesses your Discord user ID and username for the purpose of providing functionality such as Linked Roles.</p>
-    <p>We do not store, share, or sell any user data. No data is kept outside of Discord's ecosystem.</p>
-    <footer>© 2025 BRFC Hub</footer>
+
+    <h2>Who this covers</h2>
+    <p>BRFC Bot is a Discord bot operated by the BRFC community, an EA FC Pro Clubs league. It is not a public bot: it is not listed in any bot directory and is only added to Discord servers run by BRFC.</p>
+    <p>This policy explains what the bot stores about you, where that data is held, and how to have it removed. It applies to anyone who uses the bot or signs in to the BRFC staff dashboard.</p>
+
+    <h2>What we store</h2>
+    <table>
+        <thead>
+            <tr><th>Data</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Discord user ID, username and avatar</td><td>To identify you across features such as team registration, coins and moderation records.</td></tr>
+            <tr><td>Team registration details — team name, manager name, region and league</td><td>Taken from the registration template you post in our registration channel, and used to assign your roles and list your team.</td></tr>
+            <tr><td>Moderation records — warnings, mutes and bans, with reason, duration and expiry</td><td>To enforce and automatically lift timed moderation actions, and to keep a staff audit trail.</td></tr>
+            <tr><td>Coin balances, transactions, raffle entries, tournament entries and results</td><td>To run our community economy, raffles and tournaments.</td></tr>
+            <tr><td>AI assistant messages — your question and recent conversation history</td><td>Stored so the assistant can follow a conversation, and to monitor usage. See “AI assistant” below.</td></tr>
+            <tr><td>Activity logs</td><td>A record of bot actions, shown to staff on the dashboard for troubleshooting.</td></tr>
+            <tr><td>Discord email address and OAuth tokens — staff dashboard sign-in only</td><td>Only for members who sign in to the staff dashboard. Tokens are encrypted before storage.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Server members</h2>
+    <p>The bot uses Discord's server members data to assign and remove roles (for example league, region and winner roles), to update manager nicknames, and to apply and lift moderation actions. It does not export or share member lists.</p>
+
+    <h2>Message content</h2>
+    <p>The bot can read message content in the servers it runs in. It does <strong>not</strong> record or archive general conversation. Message content is only acted on in these cases:</p>
+    <ul>
+        <li><strong>The registration channel.</strong> Your message is parsed for team name, manager name, region and league. Those four values are stored against your registration; the rest of the message is not kept.</li>
+        <li><strong>Commands.</strong> Messages beginning with the <code>!</code> prefix are read so the command can run.</li>
+        <li><strong>Mentioning the bot.</strong> If you @mention the bot, your question is read and answered by the AI assistant.</li>
+        <li><strong>Automatic moderation.</strong> Messages in the tag channel are checked against a free-agent/recruitment filter and removed if they break the channel rules. The message itself is not stored.</li>
+    </ul>
+    <p>Messages in every other channel are not stored.</p>
+
+    <h2>AI assistant</h2>
+    <p>When you @mention the bot or use an AI command, your question and your recent conversation with the bot are sent to Google's Gemini API to generate a reply. Your Discord display name is included so the assistant can address you.</p>
+    <p>Your question (up to 500 characters) and recent conversation history are also stored in our own database so the assistant can follow the thread and so staff can monitor usage. You can ask staff to clear your conversation history at any time. Do not send anything sensitive or private to the AI assistant.</p>
+
+    <h2>Where your data is held, and who else sees it</h2>
+    <ul>
+        <li><strong>Railway</strong> — hosts the bot and its PostgreSQL database, where everything above is stored.</li>
+        <li><strong>Google</strong> — receives AI assistant messages and images submitted for result/lineup scanning, as described above, via the Gemini API.</li>
+        <li><strong>Discord</strong> — the platform itself, governed by <a href="https://discord.com/privacy" target="_blank" rel="noopener">Discord's own privacy policy</a>.</li>
+        <li><strong>EA's public Clubs API</strong> — queried for club and match statistics using club identifiers only. No personal data is sent.</li>
+    </ul>
+    <p>We do not sell your data, and we do not share it with anyone beyond the services listed here.</p>
+
+    <h2>Who can see it</h2>
+    <p>The staff dashboard is restricted to BRFC staff holding an Admin or Higher Admin role, verified against Discord each time it is used. Moderation records and activity logs are visible only to Higher Admin staff.</p>
+
+    <h2>Retention and removing your data</h2>
+    <p>Records are kept while you are a member of the BRFC community. Moderation records are kept after expiry as a staff audit trail.</p>
+    <p>You can ask us to delete your data — including your registration, coin balance, AI conversation history and dashboard sign-in — by contacting a BRFC staff member on Discord, or by emailing <a href="mailto:staff@brfchub.com">staff@brfchub.com</a>. We will confirm once it is done. Some records may be retained where we need them to enforce an active ban.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the date at the top of this page is updated. Significant changes will be announced in our Discord server.</p>
+
+    <footer>© 2026 BRFC Hub · <a href="index.html">Home</a> · <a href="tos.html">Terms of Service</a></footer>
+</main>
 </body>
 </html>
